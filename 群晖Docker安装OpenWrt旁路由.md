@@ -7,21 +7,36 @@
 ## 安装OpenWrt
 
 使用`ifconfig`确认网卡标识符，然后开启混杂模式
-`ip link set eth0 promisc on`
+
+```bash
+ip link set eth0 promisc on
+```
 
 创建一个docker macvlan网络，请自行调整网段，主路由网关地址，以及群晖网卡标识符
-`docker network create -d macvlan --subnet=192.168.1.0/24 --gateway 192.168.1.1 -o parent=eth0 mac-net`
+
+```bash
+docker network create -d macvlan --subnet=192.168.1.0/24 --gateway 192.168.1.1 -o parent=eth0 mac-net
+```
 
 提前拉取OpenWrt容器固件
-`docker pull esirpg/buddha:latest`
+
+```bash
+docker pull esirpg/buddha:latest
+```
 
 启动OpenWrt容器固件，设置旁路由IP 192.168.1.2
-`docker run -d --restart always --name esirpg-buddha --privileged --network mac-net --ip=192.168.1.2 esirpg/buddha /sbin/init`
+
+```bash
+docker run -d --restart always --name esirpg-buddha --privileged --network mac-net --ip=192.168.1.2 esirpg/buddha /sbin/init
+```
 
 进入容器设置OpenWrt LAN IP
-`docker exec -it esirpg-buddha ash`
-`vi /etc/config/network`
-`/etc/init.d/network restart`
+
+```bash
+docker exec -it esirpg-buddha ash
+vi /etc/config/network
+/etc/init.d/network restart
+```
 
 ## 配置OpenWrt
 
