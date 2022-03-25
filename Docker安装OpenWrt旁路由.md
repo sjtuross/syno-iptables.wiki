@@ -2,7 +2,9 @@
 
 * DSM 7.0.1-42218 Update 2
 * eSir Buddha OpenWrt [佛跳墙容器固件](https://hub.docker.com/r/esirpg/buddha)
-* ShadowSocksR Plus+
+* ShadowSocksR Plus+ 或 PassWall
+
+⚠️ 额外依赖 xt_comment.ko 模块
 
 ## 安装OpenWrt
 
@@ -50,8 +52,8 @@ vi /etc/config/network
 
 访问 [http://192.168.1.2](http://192.168.1.2)，在luci中进行后续设置
 
-* 设置LAN接口网关为主路由网关192.168.1.1，并关闭DHCP服务
+* 设置LAN接口网关为主路由网关192.168.1.1，并关闭DHCP服务以及停用所有IPv6服务
 * 防火墙基本设置中，转发务必设置为接受，LAN区域也都设置为接受
 * DHCP/DNS设置中设置DNS转发地址为任意上游DNS，并关闭重绑定保护（为了能够解析本地域名）
 * 删除WAN，VPN等所有其他接口和防火墙区域，只需保留LAN即可
-* 按照常规步骤配置`ShadowSocksR Plus+`
+* 按照常规步骤配置 ShadowSocksR Plus+ 或 PassWall
