@@ -31,6 +31,7 @@ docker run -d \
   --restart always \
   --name esirpg-buddha \
   --privileged \
+  -v /lib/modules:/lib/modules \
   --network mac-net \
   --ip=192.168.1.2 \
   esirpg/buddha:latest \
