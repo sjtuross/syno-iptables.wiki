@@ -39,19 +39,19 @@ fi
 重启docker
 
 ```bash
-synopkg restart Docker
+sudo synopkg restart Docker
 ```
 
 查看docker状态
 
 ```bash
-synopkg status Docker
+sudo synopkg status Docker
 ```
 
 查看docker日志
 
 ```bash
-tail /var/log/Docker/docker.log
+sudo tail /var/log/Docker/docker.log
 ```
 
 测试IPv6连通性
