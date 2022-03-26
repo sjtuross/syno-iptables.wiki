@@ -4,7 +4,9 @@
 * eSir Buddha OpenWrt [佛跳墙容器固件](https://hub.docker.com/r/esirpg/buddha)
 * ShadowSocksR Plus+ 或 PassWall
 
-⚠️ 依赖 xt_comment.ko，以及 xt_socket.ko（支持TPROXY模式）
+📝 可参考[通用模块加载的方法](https://github.com/sjtuross/syno-iptables/wiki/通用模块加载的方法)自动加载模块。
+
+📝 REDIRECT模式需依赖`xt_comment.ko`，TPROXY模式还需`xt_socket.ko`
 
 ## 安装OpenWrt
 
@@ -42,7 +44,7 @@ docker run -d \
 
 ⚠️ 可以选择挂载之前备份的config目录，容器重建后绝大部分配置信息都在，一般初次安装不要挂载
 
-进入容器设置OpenWrt LAN IP 192.168.1.2
+进入容器设置OpenWrt LAN IP 192.168.1.2，如果挂载了config可略过
 
 ```bash
 docker exec -it esirpg-buddha ash
@@ -59,4 +61,4 @@ vi /etc/config/network
 * DHCP/DNS设置中设置DNS转发地址为任意上游DNS，并关闭重绑定保护（为了能够解析本地域名）
 * 删除WAN，VPN等所有其他接口和防火墙区域，只需保留LAN即可
 * 按照常规步骤配置 ShadowSocksR Plus+ 或 PassWall
-* 如果使用 PassWall TPROXY 模式，除了需要 xt_socket.ko 模块之外，经测试还需禁用LAN接口桥接
+* 如果使用 PassWall TPROXY 模式，除了需要`xt_socket.ko`模块之外，经测试还需禁用LAN接口桥接
