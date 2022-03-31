@@ -6,7 +6,7 @@
 
 采用最直接的方式，修改/var/packages/Docker/scripts/start-stop-status文件。在docker启动之前插入insmod命令强行加载，暂时没有更优雅的方式。
 
-📝 也可以使用群晖系统自带的计划任务加载模块，但可能无法保证在Docker Package之前运行
+📝 也可以使用群晖系统自带的计划任务加载模块，但可能无法保证在docker package之前运行
 
 ```bash
 # install modules
