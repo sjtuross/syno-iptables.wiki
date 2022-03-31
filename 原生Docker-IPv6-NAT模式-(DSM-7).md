@@ -1,8 +1,12 @@
 方法和步骤类似[DSM 6](docker-ipv6-nat-dsm6.md)，针对DSM 7需略做调整。
 
+⚠️ 操作之前，请确保ip6相关的ko和so模块都已安装到位
+
 修改模块加载列表/usr/syno/etc.defaults/iptables_modules_list的方式在DSM 7中不起作用，经测试是因为系统内置命令iptablestool无法加载模块，原因未知。
 
 采用最直接的方式，修改/var/packages/Docker/scripts/start-stop-status文件。在docker启动之前插入insmod命令强行加载，暂时没有更优雅的方式。
+
+📝 也可以使用群晖系统自带的计划任务加载模块，但可能无法保证在Docker Package之前运行
 
 ```bash
 # install modules
