@@ -40,6 +40,12 @@ fi
 }
 ```
 
+另外，群晖默认没创建docker这个组，需要把它创建出来并修复权限
+```
+sudo synogroup --add docker
+sudo chown root:docker /var/run/docker.sock
+```
+
 重启docker
 
 ```bash
