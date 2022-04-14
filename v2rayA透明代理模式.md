@@ -38,6 +38,9 @@ insmod /lib/modules/xt_connmark.ko &> /dev/null
 insmod /lib/modules/nf_tproxy_core.ko &> /dev/null
 insmod /lib/modules/xt_TPROXY.ko &> /dev/null
 insmod /lib/modules/iptable_mangle.ko &> /dev/null
+insmod /lib/modules/textsearch.ko &> /dev/null
+insmod /lib/modules/ts_bm.ko &> /dev/null
+insmod /lib/modules/xt_string.ko &> /dev/null
 v2raya
 ```
 
