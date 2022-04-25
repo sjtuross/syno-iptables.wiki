@@ -12,12 +12,15 @@
 # install modules
 iptablestool --insmod "${DockerServName}" ${InsertModules}
 
-insmod /lib/modules/nf_nat_ipv6.ko
-insmod /lib/modules/nf_nat_masquerade_ipv6.ko
-insmod /lib/modules/ip6t_MASQUERADE.ko
-insmod /lib/modules/ip6table_nat.ko
-insmod /lib/modules/ip6table_raw.ko
-insmod /lib/modules/ip6table_mangle.ko
+$DockerUpdaterBin postinst updatedockerdconf "$(get_install_volume_type)"
+
+insmod /lib/modules/nf_nat_ipv6.ko &> /dev/null
+insmod /lib/modules/nf_nat_masquerade_ipv6.ko &> /dev/null
+insmod /lib/modules/ip6t_MASQUERADE.ko &> /dev/null
+insmod /lib/modules/ip6table_nat.ko &> /dev/null
+insmod /lib/modules/ip6table_raw.ko &> /dev/null
+insmod /lib/modules/ip6table_mangle.ko &> /dev/null
+cat /var/packages/Docker/etc/dockerd.json | jq '. + {ipv6: true}' > /var/packages/Docker/etc/dockerd.json2; mv -f /var/packages/Docker/etc/dockerd.json{2,}
 
 # start docker
 if ! start_docker_daemon; then
