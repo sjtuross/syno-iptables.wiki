@@ -34,7 +34,7 @@ sudo synogroup --add docker
 sudo chown root:docker /var/run/docker.sock
 ```
 
-重启docker (DSM 7.1需重启2次，否则在Docker应用内，网络不显示)
+重启docker (DSM 7.1需重启2次，否则在Docker应用内不显示网络信息，原因未知)
 
 ```bash
 sudo synopkg restart Docker
