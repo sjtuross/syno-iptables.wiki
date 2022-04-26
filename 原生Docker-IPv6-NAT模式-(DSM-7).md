@@ -56,5 +56,5 @@ sudo tail /var/packages/Docker/var/log/docker.log -n 100 (DSM 7.1路径变化)
 测试IPv6连通性
 
 ```bash
-sudo docker run --rm -it busybox ping -6 -c4 2400:3200::1
+sudo docker run --rm busybox ping -6 -c4 2400:3200::1
 ```
