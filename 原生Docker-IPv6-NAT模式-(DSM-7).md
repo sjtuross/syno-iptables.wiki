@@ -6,7 +6,7 @@
 
 采用最直接的方式，修改/var/packages/Docker/scripts/start-stop-status文件，暂时没有更优雅的方式。
 
-在docker启动之前用insmod命令加载模块，并自动修改`/var/packages/Docker/etc/dockerd.json`文件，添加ipv6, fixed-cidr-v6, ip6tables, experimental这4个参数，启用原生IPv6 NAT模式。
+在docker启动之前用insmod命令加载模块，并自动更新`/var/packages/Docker/etc/dockerd.json`文件，确保ipv6, fixed-cidr-v6, ip6tables, experimental这4个参数存在，启用原生IPv6 NAT模式。
 
 ```bash
 # install modules
