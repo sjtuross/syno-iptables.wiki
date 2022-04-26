@@ -2,11 +2,11 @@
 
 ⚠️ 操作之前，请确保ip6相关的ko和so模块都已安装到位
 
-修改模块加载列表/usr/syno/etc.defaults/iptables_modules_list的方式在DSM 7中不起作用，经测试是因为系统内置命令iptablestool无法加载模块，原因未知。
+修改模块加载列表`/usr/syno/etc.defaults/iptables_modules_list`的方式在DSM 7中不起作用，经测试是因为系统内置命令iptablestool无法加载模块，原因未知。
 
-采用最直接的方式，修改/var/packages/Docker/scripts/start-stop-status文件，暂时没有更优雅的方式。
+采用最直接的方式，修改`/var/packages/Docker/scripts/start-stop-status`启动脚本，暂时没有更优雅的方式。
 
-在docker启动之前用insmod命令加载模块，并自动更新`/var/packages/Docker/etc/dockerd.json`文件，确保ipv6, fixed-cidr-v6, ip6tables, experimental这4个参数存在，启用原生IPv6 NAT模式。
+在docker启动之前用insmod命令加载模块，并更新`/var/packages/Docker/etc/dockerd.json`文件，确保ipv6, fixed-cidr-v6, ip6tables, experimental这4个参数存在，启用原生IPv6 NAT模式。
 
 ```bash
 # install modules
