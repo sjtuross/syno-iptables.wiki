@@ -1,4 +1,4 @@
-方法和步骤类似[DSM 6](docker-ipv6-nat-dsm6.md)，针对DSM 7需略做调整。
+方法和步骤类似[DSM 6](https://github.com/sjtuross/syno-iptables/wiki/原生Docker-IPv6-NAT模式-(DSM-6))，针对DSM 7需略做调整。
 
 ⚠️ 操作之前，请确保ip6相关的ko和so模块都已安装到位
 
