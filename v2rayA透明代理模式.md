@@ -15,6 +15,8 @@ docker run -d \
   --network=host \
   --name v2raya \
   -e V2RAYA_ADDRESS=0.0.0.0:2017 \
+  -e IPTABLES_MODE=legacy \
+  -e V2RAYA_NFTABLES_SUPPORT=off \
   -v /lib/modules:/lib/modules \
   -v /etc/resolv.conf:/etc/resolv.conf \
   -v /volume1/docker/v2raya-config:/etc/v2raya \
